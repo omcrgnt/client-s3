@@ -43,7 +43,7 @@ Prefix comes from the app (`EnvPrefix`); fields below are relative to each slot.
 | `S3_ENDPOINT` | S3 API base URL (`http.v1.URL`, required http/https) |
 | `S3_REGION` | Region (default `us-east-1`) |
 | `S3_BUCKET` | Bucket name (required) |
-| `S3_USE_PATH_STYLE` | Reserved (path-style is always on for custom endpoints) |
+| `S3_USE_PATH_STYLE` | `true`: path-style addressing (MinIO / custom endpoint — set in MinIO deploys); `false`: virtual-host style (real AWS S3). Required by ecfg; zero-value config defaults to virtual-host. |
 
 ### `S3_CREDENTIALS_STATIC`
 

@@ -39,11 +39,20 @@ func (b Bucket) String() string {
 	return strings.TrimSpace(string(b))
 }
 
-// UsePathStyle enables path-style addressing (required for typical MinIO setups).
+// UsePathStyle controls S3 address-style in [Config.Build]:
+//
+//	true  → path-style addressing (bucket in URL path; required for MinIO and
+//	        most custom/self-hosted endpoints).
+//	false → virtual-host style (bucket in hostname; standard for real AWS S3).
+//
+// ecfg requires all keys explicitly, so false is always a real choice, never a
+// zero-value artifact. MinIO deployments are expected to set true via env
+// (S3_USE_PATH_STYLE=true); a zero-value Config (e.g. in unit tests) defaults
+// to virtual-host addressing.
 type UsePathStyle bool
 
 func (UsePathStyle) Usage() string {
-	return "Use path-style S3 addressing (true for MinIO)"
+	return "true: path-style (MinIO/custom endpoint); false: virtual-host (real AWS S3)"
 }
 
 func (UsePathStyle) Validate() error { return nil }
