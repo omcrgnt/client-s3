@@ -37,13 +37,15 @@ func (*Client[C]) BuildConfig() (app.Materializer, error) {
 }
 
 // Build returns a Client resource; AWS SDK is wired in Inject after credentials resolve.
+// NOTE: zero-value/empty config yields virtual-host addressing; set UsePathStyle
+// explicitly (MinIO deploys set true via ecfg env).
 func (cfg *Config[C]) Build() (any, error) {
 	return &Client[C]{
 		bucket:    cfg.Bucket.String(),
 		label:     cfg.Label.GetValue(),
 		endpoint:  cfg.Endpoint.GetValue(),
 		region:    cfg.Region.String(),
-		pathStyle: true, // required for MinIO / custom endpoint
+		pathStyle: bool(cfg.UsePathStyle),
 	}, nil
 }
 
